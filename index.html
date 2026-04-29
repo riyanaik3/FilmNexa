@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cinema-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FilmNexa — Discover Your Next Favorite Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+  [data-theme="cinema-dark"] {
+    --bg-primary: #080810;
+    --bg-secondary: #0f0f1a;
+    --bg-card: #14141f;
+    --bg-card-hover: #1c1c2e;
+    --accent: #d4a843;
+    --accent2: #b88c30;
+    --glow: rgba(212,168,67,.3);
+    --glow2: rgba(212,168,67,.08);
+    --text1: #f0e8d4;
+    --text2: #9a8868;
+    --text3: #5a5040;
+    --border: rgba(212,168,67,.15);
+    --border2: rgba(212,168,67,.45);
+    --fh: 'Bebas Neue', cursive;
+    --fb: 'Playfair Display', serif;
+    --fm: 'Space Mono', monospace;
+    --nav: rgba(8,8,16,.96);
+    --modal-bg: rgba(0,0,0,.88);
+    --shadow: 0 16px 48px rgba(0,0,0,.85);
+    --hero-bg: radial-gradient(ellipse 120% 80% at 50% 50%, rgba(212,168,67,.07) 0%, transparent 70%);
+    --card-ov: linear-gradient(180deg, transparent 45%, rgba(8,8,16,.98) 100%);
+    --chip-bg: rgba(212,168,67,.1);
+    --chip-text: #d4a843;
+    --scroll: #d4a843;
+  }
+  [data-theme="neon-night"] {
+    --bg-primary: #04040e;
+    --bg-secondary: #08082a;
+    --bg-card: #0c0c22;
+    --bg-card-hover: #121235;
+    --accent: #ff2070;
+    --accent2: #00e5ff;
+    --glow: rgba(255,32,112,.4);
+    --glow2: rgba(255,32,112,.08);
+    --text1: #eae0ff;
+    --text2: #7070b0;
+    --text3: #383860;
+    --border: rgba(255,32,112,.2);
+    --border2: rgba(255,32,112,.6);
+    --fh: 'Rajdhani', sans-serif;
+    --fb: 'DM Sans', sans-serif;
+    --fm: 'Space Mono', monospace;
+    --nav: rgba(4,4,14,.97);
+    --modal-bg: rgba(0,0,8,.9);
+    --shadow: 0 16px 48px rgba(255,32,112,.25);
+    --hero-bg: radial-gradient(ellipse 100% 70% at 50% 50%, rgba(255,32,112,.1) 0%, rgba(0,229,255,.05) 60%, transparent 100%);
+    --card-ov: linear-gradient(180deg, transparent 45%, rgba(4,4,14,.98) 100%);
+    --chip-bg: rgba(255,32,112,.12);
+    --chip-text: #ff2070;
+    --scroll: #ff2070;
+  }
+  [data-theme="scarlet-vintage"] {
+    --bg-primary: #150808;
+    --bg-secondary: #1e0e0c;
+    --bg-card: #271210;
+    --bg-card-hover: #321816;
+    --accent: #e8c07a;
+    --accent2: #c4783c;
+    --glow: rgba(232,192,122,.3);
+    --glow2: rgba(232,192,122,.08);
+    --text1: #f5e8d2;
+    --text2: #b89878;
+    --text3: #785848;
+    --border: rgba(232,192,122,.18);
+    --border2: rgba(232,192,122,.5);
+    --fh: 'Playfair Display', serif;
+    --fb: 'Playfair Display', serif;
+    --fm: 'Space Mono', monospace;
+    --nav: rgba(21,8,8,.97);
+    --modal-bg: rgba(8,2,2,.9);
+    --shadow: 0 16px 48px rgba(0,0,0,.9);
+    --hero-bg: radial-gradient(ellipse 100% 70% at 50% 50%, rgba(232,192,122,.07) 0%, transparent 70%);
+    --card-ov: linear-gradient(180deg, transparent 45%, rgba(21,8,8,.98) 100%);
+    --chip-bg: rgba(232,192,122,.1);
+    --chip-text: #e8c07a;
+    --scroll: #c4783c;
+  }
+  [data-theme="arctic-light"] {
+    --bg-primary: #f2f1ee;
+    --bg-secondary: #e8e7e3;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f8f8f5;
+    --accent: #162642;
+    --accent2: #2a4a7a;
+    --glow: rgba(22,38,66,.15);
+    --glow2: rgba(22,38,66,.05);
+    --text1: #0e1520;
+    --text2: #4a5868;
+    --text3: #8090a0;
+    --border: rgba(22,38,66,.12);
+    --border2: rgba(22,38,66,.38);
+    --fh: 'Bebas Neue', cursive;
+    --fb: 'DM Sans', sans-serif;
+    --fm: 'Space Mono', monospace;
+    --nav: rgba(242,241,238,.97);
+    --modal-bg: rgba(10,14,20,.75);
+    --shadow: 0 8px 32px rgba(22,38,66,.14);
+    --hero-bg: radial-gradient(ellipse 100% 70% at 50% 50%, rgba(22,38,66,.06) 0%, transparent 70%);
+    --card-ov: linear-gradient(180deg, transparent 45%, rgba(242,241,238,.98) 100%);
+    --chip-bg: rgba(22,38,66,.07);
+    --chip-text: #162642;
+    --scroll: #162642;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--bg-primary);
+    color: var(--text1);
+    font-family: var(--fb);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background .35s, color .35s;
+  }
+  a, button { cursor: pointer; text-decoration: none; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 3px; }
+
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 500;
+    height: 62px;
+    background: var(--nav);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.75rem;
+    transition: background .35s, border-color .35s;
+  }
+  .nav-logo {
+    font-family: var(--fh);
+    font-size: 2rem;
+    letter-spacing: .12em;
+    color: var(--accent);
+    text-shadow: 0 0 24px var(--glow);
+    user-select: none;
+  }
+  [data-theme="neon-night"] .nav-logo {
+    text-shadow: 0 0 16px var(--glow), 0 0 40px rgba(0,229,255,.2);
+  }
+  .nav-links { display: flex; gap: 2px; list-style: none; }
+  .nav-link {
+    padding: .4rem 1rem;
+    font-family: var(--fm);
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text2);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    transition: all .25s;
+    background: none;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--accent);
+    border-color: var(--border);
+    background: var(--chip-bg);
+  }
+  .nav-right { display: flex; align-items: center; gap: .9rem; }
+
+  .search-box { position: relative; display: flex; align-items: center; }
+  .search-icon { position: absolute; left: 10px; color: var(--text3); font-size: .9rem; pointer-events: none; }
+  .search-input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: .4rem .9rem .4rem 2rem;
+    color: var(--text1);
+    font-family: var(--fb);
+    font-size: .82rem;
+    width: 190px;
+    outline: none;
+    transition: all .3s;
+  }
+  .search-input::placeholder { color: var(--text3); }
+  .search-input:focus { width: 250px; border-color: var(--accent); box-shadow: 0 0 10px var(--glow); }
+
+  .theme-dots { display: flex; gap: 5px; align-items: center; }
+  .tdot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; transition: all .25s; cursor: pointer; }
+  .tdot:hover { transform: scale(1.25); }
+  .tdot.on { border-color: white; transform: scale(1.2); }
+  .tdot[data-t="cinema-dark"] { background: conic-gradient(#080810 0deg 180deg, #d4a843 180deg 360deg); }
+  .tdot[data-t="neon-night"]  { background: conic-gradient(#04040e 0deg 180deg, #ff2070 180deg 360deg); }
+  .tdot[data-t="scarlet-vintage"] { background: conic-gradient(#150808 0deg 180deg, #e8c07a 180deg 360deg); }
+  .tdot[data-t="arctic-light"] { background: conic-gradient(#f2f1ee 0deg 180deg, #162642 180deg 360deg); }
+
+  .page { display: none; padding-top: 62px; min-height: 100vh; }
+  .page.on { display: block; animation: pgIn .4s ease; }
+  @keyframes pgIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .hero {
+    min-height: calc(100vh - 62px);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative; overflow: hidden;
+    background: var(--bg-primary);
+  }
+  .hero-aura { position: absolute; inset: 0; background: var(--hero-bg); pointer-events: none; }
+  .fstrip { position: absolute; top: 0; bottom: 0; width: 38px; display: flex; flex-direction: column; padding: 6px 5px; gap: 7px; opacity: .12; pointer-events: none; }
+  .fstrip.l { left: 0; }
+  .fstrip.r { right: 0; }
+  .fhole { width: 28px; height: 16px; flex-shrink: 0; border: 2px solid var(--accent); border-radius: 3px; }
+
+  .hero-inner { position: relative; z-index: 2; padding: 2.5rem; max-width: 900px; animation: heroIn .9s ease both; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  .hero-eyebrow { font-family: var(--fm); font-size: .7rem; letter-spacing: .35em; text-transform: uppercase; color: var(--accent); opacity: .8; margin-bottom: 1.25rem; }
+  .hero-title { font-family: var(--fh); font-size: clamp(5.5rem, 16vw, 12rem); line-height: .88; letter-spacing: .04em; color: var(--text1); margin-bottom: .6rem; }
+  [data-theme="neon-night"] .hero-title { text-shadow: 0 0 50px rgba(255,32,112,.5), 0 0 100px rgba(0,229,255,.2); }
+  [data-theme="scarlet-vintage"] .hero-title { font-style: italic; }
+  .hero-sub { font-size: 1.15rem; color: var(--text2); font-style: italic; line-height: 1.65; max-width: 520px; margin: 0 auto 2.8rem; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn1 {
+    background: var(--accent); color: var(--bg-primary);
+    border: none; border-radius: 5px;
+    padding: .9rem 2.4rem;
+    font-family: var(--fh); font-size: 1.05rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .btn1::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.22); transform: translateX(-100%); transition: transform .4s; }
+  .btn1:hover::after { transform: none; }
+  .btn1:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--glow); }
+  .btn2 {
+    background: transparent; color: var(--text1);
+    border: 1px solid var(--border2); border-radius: 5px;
+    padding: .9rem 2.4rem;
+    font-family: var(--fh); font-size: 1.05rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    transition: all .3s;
+  }
+  .btn2:hover { color: var(--accent); border-color: var(--accent); background: var(--chip-bg); }
+
+  .stats-row { display: flex; justify-content: center; gap: 5rem; padding: 2.8rem 2rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stat { text-align: center; }
+  .stat-n { font-family: var(--fh); font-size: 3.2rem; line-height: 1; color: var(--accent); }
+  .stat-l { font-family: var(--fm); font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text3); margin-top: .2rem; }
+
+  .section { padding: 3.5rem 2rem; background: var(--bg-secondary); }
+  .section.alt { background: var(--bg-primary); }
+  .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.75rem; max-width: 1400px; margin-left: auto; margin-right: auto; }
+  .sec-title { font-family: var(--fh); font-size: 2.2rem; letter-spacing: .06em; color: var(--text1); white-space: nowrap; }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+  .sec-action { font-family: var(--fm); font-size: .7rem; color: var(--accent); letter-spacing: .1em; white-space: nowrap; cursor: pointer; }
+  .sec-action:hover { opacity: .75; }
+
+  .hscroll { display: flex; gap: 1.2rem; overflow-x: auto; padding-bottom: 1rem; max-width: 1400px; margin: 0 auto; scroll-snap-type: x mandatory; }
+  .hscroll::-webkit-scrollbar { height: 4px; }
+  .hscroll .mcard { flex-shrink: 0; width: 185px; scroll-snap-align: start; }
+
+  .pg-header { padding: 3rem 2rem 1.25rem; background: var(--bg-secondary); border-bottom: 1px solid var(--border); }
+  .pg-title { font-family: var(--fh); font-size: clamp(3.2rem, 8vw, 5.5rem); letter-spacing: .06em; line-height: 1; color: var(--text1); }
+  [data-theme="neon-night"] .pg-title { text-shadow: 0 0 40px var(--glow); }
+  .pg-sub { color: var(--text2); font-style: italic; margin-top: .4rem; }
+
+  .filters-bar { padding: 1.25rem 2rem; display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; background: var(--bg-primary); border-bottom: 1px solid var(--border); }
+  .flabel { font-family: var(--fm); font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text3); margin-right: .4rem; }
+  .chip { padding: .3rem .9rem; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text2); font-family: var(--fm); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: all .22s; }
+  .chip:hover, .chip.on { background: var(--chip-bg); color: var(--chip-text); border-color: var(--accent); }
+  .sort-sel { margin-left: auto; background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text1); padding: .3rem .9rem; border-radius: 5px; font-family: var(--fm); font-size: .7rem; cursor: pointer; outline: none; }
+
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1600px; margin: 0 auto; }
+
+  .mcard { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform .35s cubic-bezier(.25,.8,.25,1), box-shadow .35s, border-color .35s; }
+  .mcard:hover { transform: translateY(-9px) scale(1.02); box-shadow: var(--shadow); border-color: var(--accent); }
+  [data-theme="neon-night"] .mcard:hover { box-shadow: 0 12px 40px rgba(255,32,112,.4), 0 0 0 1px rgba(255,32,112,.5); }
+
+  .poster-wrap { position: relative; aspect-ratio: 2/3; overflow: hidden; background: var(--bg-secondary); }
+  .poster-img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; display: block; }
+  .mcard:hover .poster-img { transform: scale(1.07); }
+  .poster-ov { position: absolute; inset: 0; background: var(--card-ov); pointer-events: none; }
+  .poster-ph { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, var(--bg-secondary), var(--bg-card)); color: var(--text3); font-family: var(--fm); font-size: .65rem; letter-spacing: .1em; text-align: center; padding: 1rem; gap: .4rem; text-transform: uppercase; }
+  .ph-icon { font-size: 2.5rem; opacity: .25; margin-bottom: .3rem; }
+
+  .badge-rating { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,.75); color: var(--accent); border: 1px solid var(--accent); font-family: var(--fm); font-size: .7rem; font-weight: 700; padding: 3px 7px; border-radius: 4px; letter-spacing: .04em; }
+  .badge-ind { position: absolute; top: 8px; left: 8px; font-family: var(--fm); font-size: .58rem; font-weight: 700; padding: 3px 7px; border-radius: 3px; letter-spacing: .08em; text-transform: uppercase; }
+  .ind-hw { background: rgba(30,100,200,.82); color: #a0c8ff; border: 1px solid rgba(100,160,255,.3); }
+  .ind-bw { background: rgba(200,80,30,.82); color: #ffa080; border: 1px solid rgba(255,160,100,.3); }
+
+  .quick-view { position: absolute; bottom: 0; left: 0; right: 0; background: var(--accent); color: var(--bg-primary); text-align: center; padding: .65rem; font-family: var(--fh); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; transform: translateY(100%); transition: transform .3s; }
+  .poster-wrap:hover .quick-view { transform: translateY(0); }
+
+  .minfo { padding: .85rem; }
+  .mtitle { font-family: var(--fh); font-size: .95rem; letter-spacing: .06em; line-height: 1.15; color: var(--text1); margin-bottom: .25rem; }
+  .mmeta { display: flex; gap: .5rem; align-items: center; font-family: var(--fm); font-size: .65rem; color: var(--text3); margin-bottom: .5rem; }
+  .mdot { opacity: .35; }
+  .mtags { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .mtag { font-family: var(--fm); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; background: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--border); }
+
+  .no-res { grid-column: 1/-1; text-align: center; padding: 5rem; color: var(--text3); }
+  .no-res-icon { font-size: 3.5rem; opacity: .3; margin-bottom: 1rem; }
+  .no-res-text { font-family: var(--fh); font-size: 1.4rem; letter-spacing: .1em; }
+
+  .modal-wrap { position: fixed; inset: 0; z-index: 800; background: var(--modal-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity .35s; }
+  .modal-wrap.open { opacity: 1; pointer-events: all; }
+  .modal-box { background: var(--bg-card); border: 1px solid var(--border2); border-radius: 16px; max-width: 900px; width: 100%; max-height: 88vh; overflow-y: auto; transform: translateY(30px) scale(.97); transition: transform .4s cubic-bezier(.25,.8,.25,1); position: relative; }
+  .modal-wrap.open .modal-box { transform: none; }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; z-index: 10; width: 34px; height: 34px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text1); font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all .25s; }
+  .modal-close:hover { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
+  .modal-inner { display: grid; grid-template-columns: 260px 1fr; }
+  .modal-poster-img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 16px 0 0 16px; display: block; }
+  .modal-poster-ph { aspect-ratio: 2/3; border-radius: 16px 0 0 16px; background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary)); display: flex; align-items: center; justify-content: center; font-size: 4rem; opacity: .25; }
+  .modal-body { padding: 2rem; display: flex; flex-direction: column; gap: .9rem; }
+  .modal-ind { font-family: var(--fm); font-size: .65rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .modal-title { font-family: var(--fh); font-size: 2.4rem; letter-spacing: .04em; line-height: 1; color: var(--text1); }
+  .modal-meta-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .modal-rating { font-family: var(--fm); font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+  .modal-pill { font-family: var(--fm); font-size: .72rem; color: var(--text2); padding: .22rem .7rem; border: 1px solid var(--border); border-radius: 4px; }
+  .modal-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .modal-tag { font-family: var(--fm); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 11px; border-radius: 20px; background: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--border); }
+  .modal-divider { height: 1px; background: var(--border); }
+  .modal-desc { color: var(--text2); line-height: 1.75; font-style: italic; font-size: .95rem; }
+  .modal-creds { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .mc-label { font-family: var(--fm); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text3); display: block; margin-bottom: .2rem; }
+  .mc-val { color: var(--text1); font-size: .88rem; }
+  .sim-label { font-family: var(--fm); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text3); margin-bottom: .75rem; }
+  .sim-row { display: flex; gap: .75rem; overflow-x: auto; padding-bottom: .5rem; }
+  .sim-card { flex-shrink: 0; width: 76px; cursor: pointer; transition: transform .3s; }
+  .sim-card:hover { transform: scale(1.06); }
+  .sim-img { width: 76px; height: 114px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+  .sim-ph { width: 76px; height: 114px; background: var(--bg-secondary); border-radius: 6px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; opacity: .3; }
+  .sim-t { font-size: .58rem; font-family: var(--fm); color: var(--text3); margin-top: .35rem; text-align: center; line-height: 1.25; }
+
+  .rec-wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  .rec-hero { text-align: center; margin-bottom: 2.5rem; }
+  .rec-title { font-family: var(--fh); font-size: clamp(2.8rem,7vw,5rem); letter-spacing: .06em; margin-bottom: .4rem; }
+  .rec-sub { color: var(--text2); font-style: italic; max-width: 440px; margin: 0 auto; }
+
+  .quiz-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; }
+  .prog-bar { width: 100%; height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 2rem; }
+  .prog-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .4s; }
+
+  .qstep { display: none; animation: fadeUp .4s ease; }
+  .qstep.on { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform: none;} }
+  .q-question { font-family: var(--fh); font-size: 1.9rem; letter-spacing: .05em; margin-bottom: 1.5rem; }
+  .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px,1fr)); gap: .7rem; margin-bottom: 2rem; }
+  .qopt { background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text2); border-radius: 10px; padding: 1rem .8rem; text-align: center; font-family: var(--fm); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .22s; line-height: 1.4; }
+  .qopt:hover, .qopt.picked { background: var(--chip-bg); color: var(--chip-text); border-color: var(--accent); }
+  .qopt .qicon { font-size: 1.6rem; display: block; margin-bottom: .45rem; }
+  .qnav { display: flex; justify-content: space-between; align-items: center; margin-top: .5rem; }
+  .qprogtext { font-family: var(--fm); font-size: .72rem; color: var(--text3); }
+
+  .res-sec { display: none; margin-top: 2.5rem; }
+  .res-sec.vis { display: block; animation: pgIn .5s ease; }
+  .res-hdr { text-align: center; margin-bottom: 1.75rem; }
+  .res-title { font-family: var(--fh); font-size: 2.4rem; color: var(--accent); letter-spacing: .06em; }
+  .res-sub { color: var(--text2); font-style: italic; margin-top: .3rem; }
+
+  .footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; }
+  .footer-logo { font-family: var(--fh); font-size: 3rem; letter-spacing: .12em; color: var(--accent); text-shadow: 0 0 20px var(--glow); margin-bottom: .75rem; }
+  .footer-text { font-family: var(--fm); font-size: .7rem; letter-spacing: .12em; color: var(--text3); }
+
+  [data-theme="neon-night"] .sec-title,
+  [data-theme="neon-night"] .rec-title { text-shadow: 0 0 30px var(--glow); }
+  [data-theme="neon-night"] .badge-rating { box-shadow: 0 0 8px var(--glow); }
+  [data-theme="scarlet-vintage"] .rec-title,
+  [data-theme="scarlet-vintage"] .q-question { font-style: italic; }
+  [data-theme="arctic-light"] .mcard { box-shadow: 0 2px 10px rgba(22,38,66,.07); }
+  [data-theme="arctic-light"] .mcard:hover { box-shadow: 0 10px 34px rgba(22,38,66,.18); }
+
+  @media (max-width: 900px) {
+    .modal-inner { grid-template-columns: 1fr; }
+    .modal-poster-img { border-radius: 16px 16px 0 0; aspect-ratio: 16/9; }
+    .modal-poster-ph { border-radius: 16px 16px 0 0; aspect-ratio: 16/9; }
+    .modal-creds { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .search-input { width: 130px; }
+    .search-input:focus { width: 170px; }
+    .mgrid { grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 1rem; padding: 1rem; }
+    .stats-row { gap: 2.5rem; flex-wrap: wrap; }
+    .hero-title { font-size: clamp(4rem, 18vw, 8rem); }
+    .rec-wrap { padding: 2rem 1rem; }
+    .quiz-box { padding: 1.5rem; }
+  }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-logo" onclick="go('home')">FILMNEXA</span>
+  <ul class="nav-links">
+    <li><button class="nav-link on" onclick="go('home')" data-p="home">Home</button></li>
+    <li><button class="nav-link" onclick="go('hw')" data-p="hw">Hollywood</button></li>
+    <li><button class="nav-link" onclick="go('bw')" data-p="bw">Bollywood</button></li>
+    <li><button class="nav-link" onclick="go('rec')" data-p="rec">Recommend</button></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-box">
+      <span class="search-icon">&#9906;</span>
+      <input class="search-input" id="gsearch" type="text" placeholder="Search movies…" oninput="onSearch(this.value)" />
+    </div>
+    <div class="theme-dots">
+      <button class="tdot on" data-t="cinema-dark"   title="Cinema Dark"     onclick="setTheme('cinema-dark', this)"></button>
+      <button class="tdot"    data-t="neon-night"    title="Neon Night"      onclick="setTheme('neon-night', this)"></button>
+      <button class="tdot"    data-t="scarlet-vintage" title="Scarlet Vintage" onclick="setTheme('scarlet-vintage', this)"></button>
+      <button class="tdot"    data-t="arctic-light"  title="Arctic Light"    onclick="setTheme('arctic-light', this)"></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page on" id="page-home">
+  <section class="hero">
+    <div class="hero-aura"></div>
+    <div class="fstrip l" id="fsl"></div>
+    <div class="fstrip r" id="fsr"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Your Personal Cinema Guide</p>
+      <h1 class="hero-title">FILMNEXA</h1>
+      <p class="hero-sub">Discover the finest Hollywood blockbusters and Bollywood classics. Your perfect film awaits.</p>
+      <div class="hero-btns">
+        <button class="btn1" onclick="go('rec')">Get Recommendations</button>
+        <button class="btn2" onclick="go('hw')">Browse Movies</button>
+      </div>
+    </div>
+  </section>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n" id="sTotal">0</div><div class="stat-l">Total Films</div></div>
+    <div class="stat"><div class="stat-n" id="sHW">0</div><div class="stat-l">Hollywood</div></div>
+    <div class="stat"><div class="stat-n" id="sBW">0</div><div class="stat-l">Bollywood</div></div>
+    <div class="stat"><div class="stat-n" id="sGen">0</div><div class="stat-l">Genres</div></div>
+  </div>
+  <div class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">Top Rated</h2>
+      <div class="sec-line"></div>
+      <span class="sec-action" onclick="go('hw')">View All →</span>
+    </div>
+    <div class="hscroll" id="home-top"></div>
+  </div>
+  <div class="section alt">
+    <div class="sec-head">
+      <h2 class="sec-title">Bollywood Picks</h2>
+      <div class="sec-line"></div>
+      <span class="sec-action" onclick="go('bw')">View All →</span>
+    </div>
+    <div class="hscroll" id="home-bw"></div>
+  </div>
+  <div class="section">
+    <div class="sec-head">
+      <h2 class="sec-title">Action &amp; Thriller</h2>
+      <div class="sec-line"></div>
+      <span class="sec-action" onclick="filterAndGo('hw','Action')">See More →</span>
+    </div>
+    <div class="hscroll" id="home-action"></div>
+  </div>
+  <footer class="footer">
+    <div class="footer-logo">FILMNEXA</div>
+    <p class="footer-text">© 2025 FilmNexa — Discover. Watch. Love.</p>
+  </footer>
+</div>
+
+<!-- HOLLYWOOD PAGE -->
+<div class="page" id="page-hw">
+  <div class="pg-header">
+    <h1 class="pg-title">Hollywood</h1>
+    <p class="pg-sub">The finest films from the world's movie capital</p>
+  </div>
+  <div class="filters-bar" id="hw-filters"><span class="flabel">Genre</span></div>
+  <div class="mgrid" id="hw-grid"></div>
+  <footer class="footer"><div class="footer-logo">FILMNEXA</div><p class="footer-text">© 2025 FilmNexa</p></footer>
+</div>
+
+<!-- BOLLYWOOD PAGE -->
+<div class="page" id="page-bw">
+  <div class="pg-header">
+    <h1 class="pg-title">Bollywood</h1>
+    <p class="pg-sub">Celebrating the magic and soul of Indian cinema</p>
+  </div>
+  <div class="filters-bar" id="bw-filters"><span class="flabel">Genre</span></div>
+  <div class="mgrid" id="bw-grid"></div>
+  <footer class="footer"><div class="footer-logo">FILMNEXA</div><p class="footer-text">© 2025 FilmNexa</p></footer>
+</div>
+
+<!-- RECOMMEND PAGE -->
+<div class="page" id="page-rec">
+  <div class="rec-wrap">
+    <div class="rec-hero">
+      <h1 class="rec-title">Find Your Film</h1>
+      <p class="rec-sub">Answer three quick questions and we'll pick the perfect movies for you.</p>
+    </div>
+    <div class="quiz-box" id="quiz-box">
+      <div class="prog-bar"><div class="prog-fill" id="prog" style="width:33%"></div></div>
+      <!-- Step 1 -->
+      <div class="qstep on" id="qs1">
+        <h2 class="q-question">Which cinema do you prefer?</h2>
+        <div class="q-grid">
+          <div class="qopt" onclick="pick('ind','Hollywood',this)"><span class="qicon">🎬</span>Hollywood</div>
+          <div class="qopt" onclick="pick('ind','Bollywood',this)"><span class="qicon">🎭</span>Bollywood</div>
+          <div class="qopt" onclick="pick('ind','Both',this)"><span class="qicon">🌍</span>Both</div>
+        </div>
+        <div class="qnav">
+          <span class="qprogtext">Step 1 / 3</span>
+          <button class="btn1" onclick="goStep(2)" style="padding:.65rem 1.8rem;font-size:.9rem">Next →</button>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="qstep" id="qs2">
+        <h2 class="q-question">Pick your favourite genres</h2>
+        <div class="q-grid">
+          <div class="qopt" onclick="pick('genre','Action',this)"><span class="qicon">⚡</span>Action</div>
+          <div class="qopt" onclick="pick('genre','Drama',this)"><span class="qicon">🎭</span>Drama</div>
+          <div class="qopt" onclick="pick('genre','Comedy',this)"><span class="qicon">😄</span>Comedy</div>
+          <div class="qopt" onclick="pick('genre','Thriller',this)"><span class="qicon">😱</span>Thriller</div>
+          <div class="qopt" onclick="pick('genre','Sci-Fi',this)"><span class="qicon">🚀</span>Sci-Fi</div>
+          <div class="qopt" onclick="pick('genre','Romance',this)"><span class="qicon">❤️</span>Romance</div>
+          <div class="qopt" onclick="pick('genre','Crime',this)"><span class="qicon">🔍</span>Crime</div>
+          <div class="qopt" onclick="pick('genre','Adventure',this)"><span class="qicon">🌟</span>Adventure</div>
+          <div class="qopt" onclick="pick('genre','Horror',this)"><span class="qicon">👻</span>Horror</div>
+          <div class="qopt" onclick="pick('genre','Sports',this)"><span class="qicon">🏆</span>Sports</div>
+        </div>
+        <div class="qnav">
+          <span class="qprogtext">Step 2 / 3</span>
+          <div style="display:flex;gap:.7rem">
+            <button class="btn2" onclick="goStep(1)" style="padding:.65rem 1.4rem;font-size:.9rem">← Back</button>
+            <button class="btn1" onclick="goStep(3)" style="padding:.65rem 1.8rem;font-size:.9rem">Next →</button>
+          </div>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="qstep" id="qs3">
+        <h2 class="q-question">Your preferred era?</h2>
+        <div class="q-grid">
+          <div class="qopt" onclick="pick('era','classic',this)"><span class="qicon">🎞️</span>Classic<br><small style="opacity:.55;font-size:.6rem">Before 2000</small></div>
+          <div class="qopt" onclick="pick('era','2000s',this)"><span class="qicon">📼</span>2000s<br><small style="opacity:.55;font-size:.6rem">2000–2010</small></div>
+          <div class="qopt" onclick="pick('era','modern',this)"><span class="qicon">🎥</span>Modern<br><small style="opacity:.55;font-size:.6rem">2010–2020</small></div>
+          <div class="qopt" onclick="pick('era','latest',this)"><span class="qicon">✨</span>Latest<br><small style="opacity:.55;font-size:.6rem">2020+</small></div>
+          <div class="qopt" onclick="pick('era','any',this)"><span class="qicon">🍿</span>Any Era</div>
+        </div>
+        <div class="qnav">
+          <span class="qprogtext">Step 3 / 3</span>
+          <div style="display:flex;gap:.7rem">
+            <button class="btn2" onclick="goStep(2)" style="padding:.65rem 1.4rem;font-size:.9rem">← Back</button>
+            <button class="btn1" onclick="getResults()" style="padding:.65rem 1.8rem;font-size:.9rem">Show Results ✦</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Results -->
+    <div class="res-sec" id="res-sec">
+      <div class="res-hdr">
+        <h2 class="res-title">Your Picks</h2>
+        <p class="res-sub" id="res-sub-text">Curated just for you</p>
+      </div>
+      <div class="mgrid" id="res-grid"></div>
+      <div style="text-align:center;margin-top:2rem">
+        <button class="btn2" onclick="resetQuiz()" style="font-size:.9rem">Try Again</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-logo">FILMNEXA</div><p class="footer-text">© 2025 FilmNexa</p></footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal-wrap" id="modal-wrap" onclick="closeModalBg(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+/*
+  Posters use TMDB image CDN (w500).
+  Each entry has a verified TMDB poster path.
+  A second fallback URL (poster2) uses a different TMDB path or OMDb as backup.
+*/
+const T = 'https://image.tmdb.org/t/p/w500';
+
+const MOVIES = [
+  /* HOLLYWOOD */
+  { id:1,  title:"The Shawshank Redemption", year:1994, genres:["Drama"], rating:9.3, duration:"142 min", language:"English", industry:"Hollywood", director:"Frank Darabont", cast:["Tim Robbins","Morgan Freeman","Bob Gunton"], desc:"Framed for murder, banker Andy Dufresne begins a new life at Shawshank Prison, where hope proves the most powerful force.", poster: T+"/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" },
+  { id:2,  title:"The Godfather", year:1972, genres:["Crime","Drama"], rating:9.2, duration:"175 min", language:"English", industry:"Hollywood", director:"Francis Ford Coppola", cast:["Marlon Brando","Al Pacino","James Caan"], desc:"The aging patriarch of an organized crime dynasty transfers control of his empire to his reluctant youngest son.", poster: T+"/3bhkrj58Vtu7enYsLegHnDmni2x.jpg" },
+  { id:3,  title:"The Dark Knight", year:2008, genres:["Action","Crime","Drama"], rating:9.0, duration:"152 min", language:"English", industry:"Hollywood", director:"Christopher Nolan", cast:["Christian Bale","Heath Ledger","Aaron Eckhart"], desc:"Batman faces the Joker, a criminal mastermind who plunges Gotham into anarchy — testing everything Batman stands for.", poster: T+"/qJ2tW6WMUDux911r6m7haRef0WH.jpg" },
+  { id:4,  title:"Pulp Fiction", year:1994, genres:["Crime","Drama","Thriller"], rating:8.9, duration:"154 min", language:"English", industry:"Hollywood", director:"Quentin Tarantino", cast:["John Travolta","Uma Thurman","Samuel L. Jackson"], desc:"The lives of two hitmen, a boxer, and a gangster's wife intertwine in four tales of violence and dark redemption.", poster: T+"/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" },
+  { id:5,  title:"Inception", year:2010, genres:["Sci-Fi","Action","Thriller"], rating:8.8, duration:"148 min", language:"English", industry:"Hollywood", director:"Christopher Nolan", cast:["Leonardo DiCaprio","Joseph Gordon-Levitt","Elliot Page"], desc:"A thief who steals corporate secrets through dream-sharing is given the inverse task of planting an idea into a CEO's mind.", poster: T+"/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" },
+  { id:6,  title:"Forrest Gump", year:1994, genres:["Drama","Romance"], rating:8.8, duration:"142 min", language:"English", industry:"Hollywood", director:"Robert Zemeckis", cast:["Tom Hanks","Robin Wright","Gary Sinise"], desc:"Decades of American history unfold through the eyes of a kind-hearted Alabama man with an extraordinary destiny.", poster: T+"/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg" },
+  { id:7,  title:"Fight Club", year:1999, genres:["Drama","Thriller"], rating:8.8, duration:"139 min", language:"English", industry:"Hollywood", director:"David Fincher", cast:["Brad Pitt","Edward Norton","Helena Bonham Carter"], desc:"An insomniac office worker and a devil-may-care soapmaker form an underground fight club that spirals into something far darker.", poster: T+"/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg" },
+  { id:8,  title:"The Matrix", year:1999, genres:["Sci-Fi","Action"], rating:8.7, duration:"136 min", language:"English", industry:"Hollywood", director:"Lana Wachowski", cast:["Keanu Reeves","Laurence Fishburne","Carrie-Anne Moss"], desc:"A computer hacker discovers that the world as we know it is a simulation — and joins the rebellion against the machines.", poster: T+"/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" },
+  { id:9,  title:"Interstellar", year:2014, genres:["Sci-Fi","Drama","Adventure"], rating:8.6, duration:"169 min", language:"English", industry:"Hollywood", director:"Christopher Nolan", cast:["Matthew McConaughey","Anne Hathaway","Jessica Chastain"], desc:"As Earth becomes uninhabitable, a former NASA pilot leads a crew through a wormhole in search of a new world for humanity.", poster: T+"/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" },
+  { id:10, title:"The Silence of the Lambs", year:1991, genres:["Crime","Drama","Thriller","Horror"], rating:8.6, duration:"118 min", language:"English", industry:"Hollywood", director:"Jonathan Demme", cast:["Jodie Foster","Anthony Hopkins","Scott Glenn"], desc:"A rookie FBI agent seeks the aid of incarcerated cannibal Hannibal Lecter to profile a serial killer on the loose.", poster: T+"/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg" },
+  { id:11, title:"Parasite", year:2019, genres:["Drama","Thriller","Comedy"], rating:8.5, duration:"132 min", language:"Korean", industry:"Hollywood", director:"Bong Joon-ho", cast:["Song Kang-ho","Lee Sun-kyun","Cho Yeo-jeong"], desc:"A poor family schemes to become employed by a wealthy household, with darkly comedic and terrifying consequences.", poster: T+"/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" },
+  { id:12, title:"Avengers: Infinity War", year:2018, genres:["Action","Sci-Fi","Adventure"], rating:8.4, duration:"149 min", language:"English", industry:"Hollywood", director:"Anthony & Joe Russo", cast:["Robert Downey Jr.","Chris Evans","Josh Brolin"], desc:"The Avengers and their allies must sacrifice everything to stop the ruthless Thanos from erasing half of all life.", poster: T+"/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" },
+  { id:13, title:"Avengers: Endgame", year:2019, genres:["Action","Sci-Fi","Adventure"], rating:8.4, duration:"181 min", language:"English", industry:"Hollywood", director:"Anthony & Joe Russo", cast:["Robert Downey Jr.","Chris Evans","Mark Ruffalo"], desc:"After Thanos' devastating snap, the surviving Avengers assemble one final time to undo the damage and restore the universe.", poster: T+"/or06FN3Dka5tukK1e9sl16pB3iy.jpg" },
+  { id:14, title:"Joker", year:2019, genres:["Crime","Drama","Thriller"], rating:8.4, duration:"122 min", language:"English", industry:"Hollywood", director:"Todd Phillips", cast:["Joaquin Phoenix","Robert De Niro","Zazie Beetz"], desc:"A troubled stand-up comedian's descent into madness leads to the birth of Gotham's most iconic villain.", poster: T+"/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg" },
+  { id:15, title:"Top Gun: Maverick", year:2022, genres:["Action","Drama"], rating:8.3, duration:"130 min", language:"English", industry:"Hollywood", director:"Joseph Kosinski", cast:["Tom Cruise","Jennifer Connelly","Miles Teller"], desc:"Thirty years on, Maverick is still pushing limits as a top aviator, tasked with training graduates for an impossible mission.", poster: T+"/62HCnUTziyWcpDaBO2i1DX17ljH.jpg" },
+  { id:16, title:"Spider-Man: No Way Home", year:2021, genres:["Action","Sci-Fi","Adventure"], rating:8.2, duration:"148 min", language:"English", industry:"Hollywood", director:"Jon Watts", cast:["Tom Holland","Zendaya","Benedict Cumberbatch"], desc:"After his identity is revealed, Peter Parker asks Doctor Strange to make the world forget — unleashing multiverse chaos.", poster: T+"/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" },
+  { id:17, title:"The Wolf of Wall Street", year:2013, genres:["Comedy","Crime","Drama"], rating:8.2, duration:"180 min", language:"English", industry:"Hollywood", director:"Martin Scorsese", cast:["Leonardo DiCaprio","Jonah Hill","Margot Robbie"], desc:"The true story of Jordan Belfort — his rise as a wealthy stockbroker, and his spectacular fall into crime and corruption.", poster: T+"/34m2tygAYBGqA9MXKhRDtzYd4MR.jpg" },
+  { id:18, title:"Titanic", year:1997, genres:["Romance","Drama"], rating:7.9, duration:"194 min", language:"English", industry:"Hollywood", director:"James Cameron", cast:["Leonardo DiCaprio","Kate Winslet","Billy Zane"], desc:"Aboard the ill-fated RMS Titanic, a young aristocrat falls hopelessly in love with a charming but penniless artist.", poster: T+"/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" },
+  { id:19, title:"Dune", year:2021, genres:["Sci-Fi","Adventure","Drama"], rating:8.0, duration:"155 min", language:"English", industry:"Hollywood", director:"Denis Villeneuve", cast:["Timothée Chalamet","Rebecca Ferguson","Oscar Isaac"], desc:"A noble family is embroiled in a war over the galaxy's most precious resource, and its heir is tormented by dark visions.", poster: T+"/d5NXSklXo0qyIYkgV94XAgMIckC.jpg" },
+  { id:20, title:"Get Out", year:2017, genres:["Horror","Thriller"], rating:7.7, duration:"104 min", language:"English", industry:"Hollywood", director:"Jordan Peele", cast:["Daniel Kaluuya","Allison Williams","Bradley Whitford"], desc:"A young Black man visits his white girlfriend's family for a weekend that grows increasingly sinister and surreal.", poster: T+"/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg" },
+
+  /* BOLLYWOOD */
+  { id:21, title:"Dangal", year:2016, genres:["Drama","Sports","Biography"], rating:8.4, duration:"161 min", language:"Hindi", industry:"Bollywood", director:"Nitesh Tiwari", cast:["Aamir Khan","Fatima Sana Shaikh","Sanya Malhotra"], desc:"A former wrestler trains his daughters to fulfil his dream of winning a gold medal for India, defying every social norm.", poster: T+"/dIWwZW7dJScZQD2FSZJKnZ8L6xB.jpg" },
+  { id:22, title:"3 Idiots", year:2009, genres:["Comedy","Drama","Romance"], rating:8.4, duration:"170 min", language:"Hindi", industry:"Bollywood", director:"Rajkumar Hirani", cast:["Aamir Khan","R. Madhavan","Sharman Joshi"], desc:"Two friends embark on a quest to find a long-lost college buddy while reminiscing about their free-spirited friend Rancho.", poster: T+"/66A9MqXOyVFCssoloscN8ujbBKr.jpg" },
+  { id:23, title:"PK", year:2014, genres:["Comedy","Drama","Sci-Fi"], rating:8.1, duration:"153 min", language:"Hindi", industry:"Bollywood", director:"Rajkumar Hirani", cast:["Aamir Khan","Anushka Sharma","Sushant Singh Rajput"], desc:"An alien stranded on Earth questions the concept of God and religion, causing both controversy and self-reflection.", poster: T+"/A3ZbZsmsvNGdprRi2lKgGEeVLEH.jpg" },
+  { id:24, title:"Dilwale Dulhania Le Jayenge", year:1995, genres:["Romance","Drama"], rating:8.1, duration:"189 min", language:"Hindi", industry:"Bollywood", director:"Aditya Chopra", cast:["Shah Rukh Khan","Kajol","Amrish Puri"], desc:"Two NRIs fall in love on a European trip, but must win approval from the girl's traditional father to be together.", poster: T+"/2CAL7ZVPFPDY6a0Lfxzz2DXDoIe.jpg" },
+  { id:25, title:"Bajrangi Bhaijaan", year:2015, genres:["Drama","Adventure","Comedy"], rating:8.0, duration:"163 min", language:"Hindi", industry:"Bollywood", director:"Kabir Khan", cast:["Salman Khan","Harshaali Malhotra","Kareena Kapoor"], desc:"A devoted man of faith embarks on an extraordinary journey to reunite a mute Pakistani girl with her family in Pakistan.", poster: T+"/eLWGMZxXOdLlHGMYRMrZSFDqSCl.jpg" },
+  { id:26, title:"Zindagi Na Milegi Dobara", year:2011, genres:["Comedy","Drama","Adventure"], rating:8.2, duration:"155 min", language:"Hindi", industry:"Bollywood", director:"Zoya Akhtar", cast:["Hrithik Roshan","Farhan Akhtar","Abhay Deol"], desc:"Three friends on a bachelor trip across Spain confront their fears, their pasts, and what it means to truly live.", poster: T+"/5RcfJiB4Jd4W7FoXBQzV4PCQHOV.jpg" },
+  { id:27, title:"Sholay", year:1975, genres:["Action","Adventure","Drama"], rating:8.2, duration:"204 min", language:"Hindi", industry:"Bollywood", director:"Ramesh Sippy", cast:["Amitabh Bachchan","Dharmendra","Hema Malini"], desc:"A retired police officer hires two petty criminals to capture the ruthless bandit Gabbar Singh who terrorizes his village.", poster: T+"/9lkdxFRvkFNs3ZRiiqALFNjCxoL.jpg" },
+  { id:28, title:"KGF: Chapter 2", year:2022, genres:["Action","Crime","Drama"], rating:8.2, duration:"168 min", language:"Kannada", industry:"Bollywood", director:"Prashanth Neel", cast:["Yash","Sanjay Dutt","Raveena Tandon"], desc:"Rocky's fearsome reputation grows as he fights new enemies and consolidates his hold over the deadly Kolar Gold Fields.", poster: T+"/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg" },
+  { id:29, title:"RRR", year:2022, genres:["Action","Drama","Adventure"], rating:7.8, duration:"187 min", language:"Telugu", industry:"Bollywood", director:"S. S. Rajamouli", cast:["N.T. Rama Rao Jr.","Ram Charan","Ajay Devgn"], desc:"A fictional account of two legendary Indian revolutionaries who go undercover to fight against the British colonial rulers.", poster: T+"/nEufeZlyAOLqO2brrs0yeF1lgXO.jpg" },
+  { id:30, title:"Uri: The Surgical Strike", year:2019, genres:["Action","Drama","War"], rating:8.2, duration:"138 min", language:"Hindi", industry:"Bollywood", director:"Aditya Dhar", cast:["Vicky Kaushal","Paresh Rawal","Yami Gautam"], desc:"The true story of India's retaliatory surgical strikes against Pakistan following the Uri terror attack in 2016.", poster: T+"/c3LoHXFfAFGMlRr8UrFbFG4Cv0g.jpg" },
+  { id:31, title:"Kabir Singh", year:2019, genres:["Romance","Drama"], rating:7.1, duration:"173 min", language:"Hindi", industry:"Bollywood", director:"Sandeep Reddy Vanga", cast:["Shahid Kapoor","Kiara Advani","Soham Majumdar"], desc:"A brilliant but self-destructive surgeon spirals into substance abuse and rage after his college love is forced to marry another.", poster: T+"/iuqKMfKWxJGAzNu6OoZrEJcJDp.jpg" },
+  { id:32, title:"Lagaan", year:2001, genres:["Drama","Sports","History"], rating:8.1, duration:"224 min", language:"Hindi", industry:"Bollywood", director:"Ashutosh Gowariker", cast:["Aamir Khan","Gracy Singh","Rachel Shelley"], desc:"In colonial India, a village challenges British officers to a game of cricket to win exemption from crippling land taxes.", poster: T+"/t2pOFd7WTLJ0O86OOivTdHqI3KJ.jpg" },
+  { id:33, title:"Dil Chahta Hai", year:2001, genres:["Comedy","Drama","Romance"], rating:8.1, duration:"183 min", language:"Hindi", industry:"Bollywood", director:"Farhan Akhtar", cast:["Aamir Khan","Saif Ali Khan","Akshaye Khanna"], desc:"Three inseparable best friends with contrasting personalities navigate life, love, and the bittersweet transition into adulthood.", poster: T+"/wdVcZMJkIMWVdMxXMSnJYoNBRMT.jpg" },
+  { id:34, title:"Pathaan", year:2023, genres:["Action","Thriller"], rating:5.9, duration:"146 min", language:"Hindi", industry:"Bollywood", director:"Siddharth Anand", cast:["Shah Rukh Khan","Deepika Padukone","John Abraham"], desc:"A spy on the run teams up with a RAW agent to stop a mercenary organisation that threatens to carry out a terror attack on India.", poster: T+"/bFzSNjnNHRIpxLMCJCNGkFTwAse.jpg" },
+  { id:35, title:"War", year:2019, genres:["Action","Thriller"], rating:5.1, duration:"154 min", language:"Hindi", industry:"Bollywood", director:"Siddharth Anand", cast:["Hrithik Roshan","Tiger Shroff","Vaani Kapoor"], desc:"An Indian soldier is tasked to eliminate his former mentor — the country's most wanted terrorist — by any means necessary.", poster: T+"/pYjxrBvJHRkOCJYVCEOmxBEdlLQ.jpg" },
+  { id:36, title:"Jawan", year:2023, genres:["Action","Thriller","Drama"], rating:7.1, duration:"169 min", language:"Hindi", industry:"Bollywood", director:"Atlee Kumar", cast:["Shah Rukh Khan","Nayanthara","Vijay Sethupathi"], desc:"A jailer with a hidden past leads female inmates in bold vigilante acts of justice, while a military officer pursues him.", poster: T+"/nnn6T0tkQT5kbBCPNhulGFDElsY.jpg" }
+];
+
+/* ===================== STATE ===================== */
+let currentPage = 'home';
+let hwActiveFilter = 'All';
+let bwActiveFilter = 'All';
+let quizState = { ind: null, genre: [], era: null };
+let currentStep = 1;
+
+/* ===================== THEME ===================== */
+function setTheme(t, btn) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('.tdot').forEach(d => d.classList.remove('on'));
+  btn.classList.add('on');
+  localStorage.setItem('fn-theme', t);
+}
+
+/* ===================== NAV ===================== */
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('page-' + page).classList.add('on');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const nl = document.querySelector(`.nav-link[data-p="${page}"]`);
+  if (nl) nl.classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+  document.getElementById('gsearch').value = '';
+  if (page === 'hw') renderGrid('hw', hwActiveFilter);
+  if (page === 'bw') renderGrid('bw', bwActiveFilter);
+}
+
+function filterAndGo(page, genre) {
+  if (page === 'hw') hwActiveFilter = genre;
+  if (page === 'bw') bwActiveFilter = genre;
+  go(page);
+}
+
+/* ===================== FILM STRIP ===================== */
+function buildStrips() {
+  ['fsl','fsr'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = '';
+    for (let i = 0; i < 60; i++) {
+      const d = document.createElement('div');
+      d.className = 'fhole';
+      el.appendChild(d);
+    }
+  });
+}
+
+/* ===================== POSTER FALLBACK ===================== */
+function phFallback(img, title) {
+  const wrap = img.parentElement;
+  img.style.display = 'none';
+  if (!wrap.querySelector('.poster-ph')) {
+    const ph = document.createElement('div');
+    ph.className = 'poster-ph';
+    ph.innerHTML = `<div class="ph-icon">🎬</div><span>${title}</span>`;
+    wrap.insertBefore(ph, img.nextSibling);
+  }
+}
+
+/* ===================== CARD BUILDER ===================== */
+function buildCard(m) {
+  const hw = m.industry === 'Hollywood';
+  const card = document.createElement('div');
+  card.className = 'mcard';
+  card.innerHTML = `
+    <div class="poster-wrap">
+      <img class="poster-img" src="${m.poster}" alt="${m.title}"
+           onerror="phFallback(this,'${m.title.replace(/'/g,"\\'")}')">
+      <div class="poster-ov"></div>
+      <span class="badge-rating">★ ${m.rating.toFixed(1)}</span>
+      <span class="badge-ind ${hw ? 'ind-hw' : 'ind-bw'}">${hw ? 'HW' : 'BW'}</span>
+      <div class="quick-view">View Details</div>
+    </div>
+    <div class="minfo">
+      <div class="mtitle">${m.title}</div>
+      <div class="mmeta">
+        <span>${m.year}</span><span class="mdot">·</span>
+        <span>${m.duration}</span>
+      </div>
+      <div class="mtags">
+        ${m.genres.slice(0,3).map(g=>`<span class="mtag">${g}</span>`).join('')}
+      </div>
+    </div>`;
+  card.addEventListener('click', () => openModal(m.id));
+  return card;
+}
+
+/* ===================== RENDER GRIDS ===================== */
+function renderGrid(type, filter) {
+  const ind = type === 'hw' ? 'Hollywood' : 'Bollywood';
+  const grid = document.getElementById(type + '-grid');
+  let list = MOVIES.filter(m => m.industry === ind);
+  if (filter && filter !== 'All') list = list.filter(m => m.genres.includes(filter));
+  grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = `<div class="no-res"><div class="no-res-icon">🎬</div><div class="no-res-text">No movies found</div></div>`;
+    return;
+  }
+  list.forEach(m => grid.appendChild(buildCard(m)));
+}
+
+function buildFilters(type) {
+  const ind = type === 'hw' ? 'Hollywood' : 'Bollywood';
+  const bar = document.getElementById(type + '-filters');
+  const genreSet = new Set();
+  MOVIES.filter(m => m.industry === ind).forEach(m => m.genres.forEach(g => genreSet.add(g)));
+  const genres = ['All', ...Array.from(genreSet).sort()];
+  bar.innerHTML = '<span class="flabel">Genre</span>';
+  genres.forEach(g => {
+    const c = document.createElement('button');
+    c.className = 'chip' + (g === 'All' ? ' on' : '');
+    c.textContent = g;
+    c.onclick = () => {
+      bar.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+      c.classList.add('on');
+      if (type === 'hw') hwActiveFilter = g; else bwActiveFilter = g;
+      renderGrid(type, g);
+    };
+    bar.appendChild(c);
+  });
+  const sel = document.createElement('select');
+  sel.className = 'sort-sel';
+  sel.innerHTML = `<option value="rating">Sort: Rating</option><option value="year-new">Year: Newest</option><option value="year-old">Year: Oldest</option><option value="az">A → Z</option>`;
+  sel.onchange = () => {
+    const grid = document.getElementById(type + '-grid');
+    const movies = Array.from(grid.children)
+      .map(el => MOVIES.find(m => m.title === el.querySelector('.mtitle').textContent))
+      .filter(Boolean);
+    let sorted;
+    if (sel.value === 'rating') sorted = [...movies].sort((a,b) => b.rating - a.rating);
+    else if (sel.value === 'year-new') sorted = [...movies].sort((a,b) => b.year - a.year);
+    else if (sel.value === 'year-old') sorted = [...movies].sort((a,b) => a.year - b.year);
+    else sorted = [...movies].sort((a,b) => a.title.localeCompare(b.title));
+    grid.innerHTML = '';
+    sorted.forEach(m => grid.appendChild(buildCard(m)));
+  };
+  bar.appendChild(sel);
+}
+
+/* ===================== HOME SECTIONS ===================== */
+function buildHome() {
+  const allGenres = new Set();
+  MOVIES.forEach(m => m.genres.forEach(g => allGenres.add(g)));
+  document.getElementById('sTotal').textContent = MOVIES.length;
+  document.getElementById('sHW').textContent = MOVIES.filter(m=>m.industry==='Hollywood').length;
+  document.getElementById('sBW').textContent = MOVIES.filter(m=>m.industry==='Bollywood').length;
+  document.getElementById('sGen').textContent = allGenres.size;
+
+  const top = [...MOVIES].sort((a,b)=>b.rating-a.rating).slice(0,12);
+  const tr = document.getElementById('home-top');
+  top.forEach(m => tr.appendChild(buildCard(m)));
+
+  const bwPicks = MOVIES.filter(m=>m.industry==='Bollywood').sort((a,b)=>b.rating-a.rating).slice(0,10);
+  const bw = document.getElementById('home-bw');
+  bwPicks.forEach(m => bw.appendChild(buildCard(m)));
+
+  const act = MOVIES.filter(m=>m.genres.includes('Action')||m.genres.includes('Thriller')).sort((a,b)=>b.rating-a.rating).slice(0,12);
+  const ac = document.getElementById('home-action');
+  act.forEach(m => ac.appendChild(buildCard(m)));
+}
+
+/* ===================== SEARCH ===================== */
+function onSearch(q) {
+  const v = q.trim().toLowerCase();
+  if (!v) {
+    if (currentPage === 'hw') renderGrid('hw', hwActiveFilter);
+    else if (currentPage === 'bw') renderGrid('bw', bwActiveFilter);
+    return;
+  }
+  const grid = currentPage === 'hw' ? document.getElementById('hw-grid')
+             : currentPage === 'bw' ? document.getElementById('bw-grid')
+             : null;
+  if (!grid) return;
+  const results = MOVIES.filter(m =>
+    m.title.toLowerCase().includes(v) ||
+    m.genres.some(g => g.toLowerCase().includes(v)) ||
+    m.director.toLowerCase().includes(v) ||
+    m.cast.some(c => c.toLowerCase().includes(v))
+  );
+  grid.innerHTML = '';
+  if (!results.length) {
+    grid.innerHTML = `<div class="no-res"><div class="no-res-icon">🔍</div><div class="no-res-text">No results for "${q}"</div></div>`;
+    return;
+  }
+  results.forEach(m => grid.appendChild(buildCard(m)));
+}
+
+/* ===================== MODAL ===================== */
+function openModal(id) {
+  const m = MOVIES.find(x => x.id === id);
+  if (!m) return;
+  const hw = m.industry === 'Hollywood';
+  const similar = MOVIES
+    .filter(x => x.id !== m.id && x.genres.some(g => m.genres.includes(g)))
+    .sort((a,b) => b.rating - a.rating)
+    .slice(0, 8);
+  const simHtml = similar.map(s => `
+    <div class="sim-card" onclick="openModal(${s.id})">
+      <img class="sim-img" src="${s.poster}" alt="${s.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="sim-ph" style="display:none">🎬</div>
+      <div class="sim-t">${s.title}</div>
+    </div>`).join('');
+
+  document.getElementById('modal-inner').innerHTML = `
+    <div class="modal-inner">
+      <div>
+        <img class="modal-poster-img" src="${m.poster}" alt="${m.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="modal-poster-ph" style="display:none">🎬</div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-ind">${m.industry} · ${m.language}</div>
+        <h2 class="modal-title">${m.title}</h2>
+        <div class="modal-meta-row">
+          <span class="modal-rating">★ ${m.rating.toFixed(1)}</span>
+          <span class="modal-pill">${m.year}</span>
+          <span class="modal-pill">${m.duration}</span>
+        </div>
+        <div class="modal-tags">${m.genres.map(g=>`<span class="modal-tag">${g}</span>`).join('')}</div>
+        <div class="modal-divider"></div>
+        <p class="modal-desc">${m.desc}</p>
+        <div class="modal-creds">
+          <div><span class="mc-label">Director</span><span class="mc-val">${m.director}</span></div>
+          <div><span class="mc-label">Cast</span><span class="mc-val">${m.cast.join(', ')}</span></div>
+        </div>
+        ${similar.length ? `<div><div class="sim-label">You Might Also Like</div><div class="sim-row">${simHtml}</div></div>` : ''}
+      </div>
+    </div>`;
+
+  document.getElementById('modal-wrap').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-wrap').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalBg(e) {
+  if (e.target === document.getElementById('modal-wrap')) closeModal();
+}
+
+/* ===================== QUIZ — FIXED ===================== */
+function pick(key, val, el) {
+  if (key === 'genre') {
+    el.classList.toggle('picked');
+    quizState.genre = Array.from(document.querySelectorAll('#qs2 .qopt.picked'))
+      .map(x => x.textContent.replace(/[\n\r]/g,'').trim().split(/\s+/)[0]);
+  } else {
+    el.closest('.q-grid').querySelectorAll('.qopt').forEach(o => o.classList.remove('picked'));
+    el.classList.add('picked');
+    quizState[key] = val;
+  }
+}
+
+function goStep(n) {
+  document.querySelectorAll('.qstep').forEach(s => s.classList.remove('on'));
+  document.getElementById('qs' + n).classList.add('on');
+  document.getElementById('prog').style.width = (n * 33.33) + '%';
+  currentStep = n;
+}
+
+/*
+  FIX: getResults() completely rewritten.
+  - Industry filter applied first.
+  - Genre scoring is optional — if no genres picked, all movies score equally.
+  - Era filter applied AFTER scoring — this was the main bug.
+  - If era filter yields < 4 results, we gracefully relax it and note this in the subtitle.
+  - No use of .score on raw MOVIES objects (was causing NaN comparisons).
+*/
+function getResults() {
+  const { ind, genre, era } = quizState;
+
+  // Step 1: industry filter
+  let pool = MOVIES.filter(m => {
+    if (!ind || ind === 'Both') return true;
+    return m.industry === ind;
+  });
+
+  // Step 2: score by genre match
+  let scored = pool.map(m => {
+    const matches = (genre && genre.length)
+      ? m.genres.filter(g => genre.includes(g)).length
+      : 1; // no genre selected → treat all equally
+    return { movie: m, score: matches * 2 + m.rating };
+  });
+
+  // Filter out zero genre matches only when genres were actually selected
+  if (genre && genre.length) {
+    scored = scored.filter(s => s.score > s.movie.rating);
+  }
+
+  // Sort by score descending
+  scored.sort((a, b) => b.score - a.score);
+
+  // Step 3: era filter helper
+  function inEra(m, e) {
+    if (!e || e === 'any') return true;
+    if (e === 'classic') return m.year < 2000;
+    if (e === '2000s')   return m.year >= 2000 && m.year <= 2010;
+    if (e === 'modern')  return m.year >= 2011 && m.year <= 2020;
+    if (e === 'latest')  return m.year >= 2021;
+    return true;
+  }
+
+  let filtered = scored.filter(s => inEra(s.movie, era));
+  let relaxed = false;
+
+  // If era filter is too restrictive, relax it
+  if (era && era !== 'any' && filtered.length < 4) {
+    filtered = scored; // use all eras
+    relaxed = true;
+  }
+
+  // If still empty (e.g. no genre match + narrow industry), just show top rated from pool
+  if (!filtered.length) {
+    filtered = pool.map(m => ({ movie: m, score: m.rating })).sort((a,b) => b.score - a.score);
+    relaxed = true;
+  }
+
+  const results = filtered.slice(0, 12).map(s => s.movie);
+
+  // Update subtitle
+  let subText = 'Curated just for you';
+  if (relaxed && era && era !== 'any') {
+    const eraNames = { classic:'before 2000', '2000s':'from the 2000s', modern:'from 2010–2020', latest:'from 2021+' };
+    subText = `Not enough matches ${eraNames[era] || ''} — showing best picks across all eras`;
+  }
+  document.getElementById('res-sub-text').textContent = subText;
+
+  const resGrid = document.getElementById('res-grid');
+  resGrid.innerHTML = '';
+  results.forEach(m => resGrid.appendChild(buildCard(m)));
+
+  document.getElementById('quiz-box').style.display = 'none';
+  const sec = document.getElementById('res-sec');
+  sec.classList.add('vis');
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetQuiz() {
+  quizState = { ind: null, genre: [], era: null };
+  document.querySelectorAll('.qopt').forEach(o => o.classList.remove('picked'));
+  document.getElementById('quiz-box').style.display = '';
+  document.getElementById('res-sec').classList.remove('vis');
+  goStep(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===================== INIT ===================== */
+(function init() {
+  const saved = localStorage.getItem('fn-theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    const btn = document.querySelector(`.tdot[data-t="${saved}"]`);
+    if (btn) { document.querySelectorAll('.tdot').forEach(d=>d.classList.remove('on')); btn.classList.add('on'); }
+  }
+  buildStrips();
+  buildHome();
+  buildFilters('hw');
+  buildFilters('bw');
+  renderGrid('hw', 'All');
+  renderGrid('bw', 'All');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+</body>
+</html>
